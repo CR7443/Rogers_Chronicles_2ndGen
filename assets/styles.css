@@ -307,3 +307,109 @@ footer p {
         break-inside: avoid;
     }
 }
+
+/* Photo gallery and full-size viewer. */
+.gallery-intro {
+    text-align: center;
+}
+
+.photo-grid .gallery-photo {
+    display: block;
+    border-radius: 0.25rem;
+}
+
+.photo-grid .gallery-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #edf2eb;
+}
+
+.photo-grid .gallery-photo:hover img {
+    border-color: var(--gold);
+}
+
+.photo-viewer {
+    width: min(70rem, calc(100% - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    padding: 1rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.35rem;
+    color: var(--ink);
+    background: var(--paper);
+    overflow: auto;
+}
+
+.photo-viewer::backdrop {
+    background: rgb(10 25 19 / 88%);
+}
+
+body:has(.photo-viewer[open]) {
+    overflow: hidden;
+}
+
+.photo-viewer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.photo-viewer-controls button {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--evergreen);
+    border-radius: 0.25rem;
+    color: var(--evergreen-dark);
+    background: var(--paper);
+    font: inherit;
+    cursor: pointer;
+}
+
+.photo-viewer-controls button:hover:not(:disabled) {
+    color: var(--paper);
+    background: var(--evergreen);
+}
+
+.photo-viewer-controls button:focus-visible {
+    outline: 3px solid var(--cranberry);
+    outline-offset: 3px;
+}
+
+.photo-viewer-controls button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.photo-viewer-controls [data-photo-close] {
+    color: #fff;
+    background: var(--cranberry);
+    border-color: var(--cranberry);
+}
+
+.photo-viewer-status {
+    margin: 0 0.35rem;
+    font-size: 1rem;
+}
+
+.photo-viewer-image {
+    width: 100%;
+    height: min(70dvh, 50rem);
+    object-fit: contain;
+}
+
+.photo-viewer-help {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+@media print {
+    .photo-viewer {
+        display: none !important;
+    }
+}
